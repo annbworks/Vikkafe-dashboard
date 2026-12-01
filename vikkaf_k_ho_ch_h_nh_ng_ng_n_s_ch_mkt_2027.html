@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikkafé | Kế hoạch Hành động & Ngân sách MKT 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --vk-blue: #1e54fc;
+      --vk-purple: #9624bf;
+      --vk-red: #ff3f30;
+      --vk-amber: #ffb35c;
+      --vk-green: #0fcf68;
+      --vk-gray: #606060;
+      --vk-cream: #fffde9;
+      /* Exact Vikkafé gradient proportion: 25% Blue, 10% Purple, 25% Red-Orange, 20% Amber, 20% Green */
+      --vk-gradient-line: linear-gradient(90deg, #1e54fc 0%, #1e54fc 18%, #9624bf 30%, #ff3f30 48%, #ffb35c 70%, #0fcf68 88%, #0fcf68 100%);
+      --vk-gradient-diag: linear-gradient(135deg, #1e54fc 0%, #1e54fc 18%, #9624bf 30%, #ff3f30 48%, #ffb35c 70%, #0fcf68 88%, #0fcf68 100%);
+    }
+
+    body, input, button, select, textarea {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--vk-cream);
+      color: #1f1f1f;
+    }
+
+    .vk-gradient-bar {
+      background: var(--vk-gradient-line);
+    }
+
+    .vk-gradient-badge {
+      background: var(--vk-gradient-diag);
+    }
+
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background-color: #1f1f1f;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(31, 31, 31, 0.18);
+    }
+
+    .period-btn {
+      transition: all 0.15s ease;
+    }
+    .period-btn.active {
+      background-color: var(--vk-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(30, 84, 252, 0.28);
+    }
+
+    .card-surface {
+      background-color: #ffffff;
+      border: 1px solid rgba(96, 96, 96, 0.14);
+      box-shadow: 0 2px 10px rgba(31, 31, 31, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-surface:hover {
+      box-shadow: 0 10px 24px -6px rgba(31, 31, 31, 0.08);
+    }
+
+    /* Inline Editable Numeric Input Styling */
+    .inline-num-input {
+      font-variant-numeric: tabular-nums;
+      background-color: #fffde9;
+      border: 1px dashed rgba(30, 84, 252, 0.45);
+      border-radius: 0.45rem;
+      padding: 0.2rem 0.45rem;
+      text-align: right;
+      font-weight: 600;
+      color: #1f1f1f;
+      transition: all 0.15s ease;
+      width: 5.2rem;
+    }
+    .inline-num-input:hover {
+      border-color: var(--vk-blue);
+      background-color: #f4f7ff;
+    }
+    .inline-num-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--vk-blue);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 84, 252, 0.15);
+    }
+    .inline-kpi-input {
+      font-variant-numeric: tabular-nums;
+      background-color: transparent;
+      border: 1px dashed transparent;
+      border-bottom-color: rgba(30, 84, 252, 0.45);
+      border-radius: 0.35rem;
+      padding: 0.05rem 0.25rem;
+      font-weight: 800;
+      width: 8.5rem;
+      transition: all 0.15s ease;
+      -moz-appearance: textfield;
+    }
+    .inline-kpi-input::-webkit-outer-spin-button,
+    .inline-kpi-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .inline-kpi-input:hover {
+      background-color: #fffde9;
+      border-color: rgba(30, 84, 252, 0.5);
+    }
+    .inline-kpi-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-style: solid;
+      border-color: var(--vk-blue);
+      box-shadow: 0 0 0 3px rgba(30, 84, 252, 0.15);
+    }
+    .sim-num-input {
+      font-variant-numeric: tabular-nums;
+      background-color: #fffde9;
+      border: 1px solid rgba(96, 96, 96, 0.28);
+      border-radius: 0.45rem;
+      padding: 0.18rem 0.45rem;
+      text-align: right;
+      font-weight: 700;
+      width: 5.2rem;
+      font-size: 0.78rem;
+    }
+    .sim-num-input:focus {
+      outline: none;
+      border-color: var(--vk-blue);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(30, 84, 252, 0.15);
+    }
+
+    input[type="range"] {
+      accent-color: var(--vk-blue);
+    }
+
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast-enter {
+      animation: slideUp 0.25s ease forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Brand Gradient Top Ribbon (25% Blue -> 10% Purple -> 25% Red -> 20% Amber -> 20% Green) -->
+  <div class="vk-gradient-bar h-1.5 w-full sticky top-0 z-40"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-1.5 z-30 bg-white/95 backdrop-blur border-b border-stone-200/80">
+    <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl vk-gradient-badge flex items-center justify-center text-white shadow-sm shrink-0">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold text-[#1f1f1f] tracking-tight">Vikkafé | Kế hoạch Hành động & Ngân sách MKT 2027</h1>
+              <span id="headerRatioBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1e54fc]/10 text-[#1e54fc] border border-[#1e54fc]/25">10.0% Doanh thu</span>
+              <span id="editedBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ffb35c]/25 text-[#9a4d00] border border-[#ffb35c]">
+                <i data-lucide="pencil" class="w-3 h-3"></i> Đã chỉnh tay
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#606060]">Vikkafé in Bank (Vikki, HDB: Cart, Kiosk, Truck) · Vikkafé Signature · Vikkafé in Flight (Vietjet) · B2B (VikkiSky: TBU)</p>
+          </div>
+        </div>
+
+        <!-- Global Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Period Switcher -->
+          <div class="inline-flex items-center bg-[#fffde9] p-1 rounded-lg border border-stone-200" role="group" aria-label="Chọn kỳ báo cáo">
+            <button type="button" data-period="FY" class="period-btn active px-3 py-1.5 rounded-md text-xs font-semibold text-[#606060]">Cả năm FY-2027</button>
+            <button type="button" data-period="H1" class="period-btn px-3 py-1.5 rounded-md text-xs font-semibold text-[#606060]">H1-2027</button>
+            <button type="button" data-period="H2" class="period-btn px-3 py-1.5 rounded-md text-xs font-semibold text-[#606060]">H2-2027</button>
+          </div>
+
+          <!-- Reset All Edits -->
+          <button type="button" id="btnResetAll" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white text-[#606060] border border-stone-300 hover:bg-[#fffde9] hover:text-[#1f1f1f] shadow-sm transition" title="Khôi phục toàn bộ số liệu gốc">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Khôi phục gốc</span>
+          </button>
+
+          <!-- Export CSV -->
+          <button type="button" id="btnExportCsv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#1f1f1f] text-white hover:bg-[#333333] shadow-sm transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Xuất CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs + Edit Hint -->
+      <div class="mt-3 pt-2.5 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <nav class="flex items-center gap-1.5 overflow-x-auto" aria-label="Điều hướng phân tích">
+          <button type="button" data-tab="overview" class="tab-btn active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-[#606060] hover:bg-stone-100">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Tổng quan & Tăng trưởng</span>
+          </button>
+          <button type="button" data-tab="breakdown" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-[#606060] hover:bg-stone-100">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            <span>Phân bổ Chi tiết & Ma trận</span>
+          </button>
+          <button type="button" data-tab="simulator" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-[#606060] hover:bg-stone-100">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>Giả lập Kịch bản (What-If)</span>
+          </button>
+        </nav>
+
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#606060] bg-[#fffde9] px-2.5 py-1 rounded-md border border-[#ffb35c]/60 self-start sm:self-auto">
+          <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#1e54fc]"></i>
+          <span>Các ô viền nét đứt đều cho phép <strong>nhập số tay</strong> & tự động tính lại toàn bộ báo cáo</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="space-y-6">
+      <!-- KPI Row (With Inline Editable Targets) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1: Revenue (Editable) -->
+        <div class="card-surface rounded-2xl p-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#1e54fc]"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#606060]">Doanh thu dự phóng</span>
+            <span class="w-8 h-8 rounded-lg bg-[#1e54fc]/10 text-[#1e54fc] flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1.5">
+            <input type="number" id="kpiRevInput" step="0.1" min="0" value="146.90" aria-label="Nhập doanh thu dự phóng (tỷ)" class="inline-kpi-input text-2xl sm:text-3xl text-[#1f1f1f]" />
+            <span class="text-sm font-semibold text-[#606060]">tỷ VNĐ</span>
+          </div>
+          <div id="kpiRevenueSub" class="mt-2 text-xs text-[#606060] leading-relaxed">
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#0fcf68]/15 text-[#087a3d] font-bold mr-1">5,25 lần</span>
+            <span>so với mức 28 tỷ năm 2026; H1: 58,90 tỷ | H2: 88,00 tỷ</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Budget (Live Computed from Editable Tables) -->
+        <div class="card-surface rounded-2xl p-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#9624bf]"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#606060]">Tổng ngân sách Marketing</span>
+            <span class="w-8 h-8 rounded-lg bg-[#9624bf]/10 text-[#9624bf] flex items-center justify-center">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="kpiBudget" class="text-2xl sm:text-3xl font-extrabold text-[#9624bf] num-cell">14.69</span>
+            <span class="text-sm font-semibold text-[#606060]">tỷ VNĐ</span>
+          </div>
+          <div class="mt-2 flex items-center gap-1.5 text-xs text-[#606060] flex-wrap leading-relaxed">
+            <span>chiếm</span>
+            <div class="inline-flex items-center gap-0.5 bg-[#9624bf]/10 border border-dashed border-[#9624bf]/55 rounded-md px-1.5 py-0.5">
+              <input type="number" id="kpiBudgetRatioInput" step="0.5" min="0" max="100" value="10.0" aria-label="Tỷ lệ ngân sách trên doanh thu (%)" class="bg-transparent text-[#9624bf] font-extrabold w-11 text-right focus:outline-none num-cell" />
+              <span class="font-extrabold text-[#9624bf]">%</span>
+            </div>
+            <span id="kpiBudgetSub">doanh thu dự phóng 2027; H1: 5,89 tỷ | H2: 8,80 tỷ</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: POS (Editable) -->
+        <div class="card-surface rounded-2xl p-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#0fcf68]"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#606060]">Quy mô Vikkafé in Bank (Vikki, HDB)</span>
+            <span class="w-8 h-8 rounded-lg bg-[#0fcf68]/15 text-[#087a3d] flex items-center justify-center">
+              <i data-lucide="store" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1.5 flex-wrap">
+            <input type="number" id="kpiPosInput" step="1" min="1" value="502" aria-label="Nhập số điểm bán" class="inline-kpi-input !w-24 text-2xl sm:text-3xl text-[#1f1f1f]" />
+            <span class="text-sm font-semibold text-[#606060]">điểm</span>
+            <span class="text-[11px] font-medium text-[#606060]">(Cart, Kiosk, Truck)</span>
+          </div>
+          <div id="kpiPosSub" class="mt-2 text-xs text-[#606060] leading-relaxed">
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#0fcf68]/15 text-[#087a3d] font-bold mr-1">2,95 lần</span>
+            <span>so với 170 điểm năm 2026; phân bổ H1 đạt <strong class="text-[#1f1f1f]">349 điểm</strong></span>
+          </div>
+        </div>
+
+        <!-- KPI 4: Vikkafé in Flight (Editable) -->
+        <div class="card-surface rounded-2xl p-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#ff3f30]"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#606060]">Quy mô Vikkafé in Flight</span>
+            <span class="w-8 h-8 rounded-lg bg-[#ff3f30]/10 text-[#ff3f30] flex items-center justify-center">
+              <i data-lucide="plane" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1.5 flex-wrap">
+            <span class="text-xs font-semibold text-[#606060]">Phục vụ trên</span>
+            <input type="number" id="kpiInflyInput" step="1" min="1" value="145" aria-label="Nhập số tàu bay Vietjet" class="inline-kpi-input !w-20 text-2xl sm:text-3xl text-[#1f1f1f]" />
+            <span class="text-sm font-semibold text-[#606060]">tàu bay Vietjet</span>
+          </div>
+          <div id="kpiInflySub" class="mt-2 text-xs text-[#606060] leading-relaxed space-y-1">
+            <div>
+              <span id="kpiInflyGrowth" class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#ffb35c]/30 text-[#9a4d00] font-bold mr-1">+45%</span>
+              <span>tăng so với 100 tàu bay năm 2026</span>
+            </div>
+            <div class="text-[11px] font-semibold text-[#606060]">Quy mô Vikkafé B2B: <span class="text-[#1f1f1f] font-bold">TBU</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Growth Trajectory Chart -->
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-[#1f1f1f]">Kế hoạch tăng trưởng 2026-2027</h2>
+              <p class="text-xs text-[#606060]">So sánh thực hiện 2026, phân kỳ H1/H2-2027 và mục tiêu dự phóng FY-2027</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#606060] bg-[#fffde9] px-2.5 py-1 rounded-md border border-stone-200">
+              Đơn vị: Tỷ VNĐ & Điểm bán
+            </span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="growthChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Pillar Allocation Doughnut -->
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-[#1f1f1f]">Phân bổ ngân sách MKT theo 3 Mục tiêu (Objective) & 4 Kênh bán (Sales Channel)</h2>
+              <p id="pillarChartSubtitle" class="text-xs text-[#606060]">Kỳ: Cả năm FY-2027 (Tổng 14.69 tỷ)</p>
+            </div>
+          </div>
+          <div class="relative h-56 flex-1">
+            <canvas id="pillarChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-[#606060]">
+              <span class="font-semibold">Điều chỉnh tỷ trọng 3 mục tiêu ✎</span>
+              <span id="pillarSumBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#0fcf68]/15 text-[#087a3d]">Tổng: 100%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-[#1e54fc]/8 border border-[#1e54fc]/20">
+                <div class="text-[11px] font-bold text-[#1e54fc]">PERFORMANCE</div>
+                <div id="pillPfmVal" class="text-sm font-extrabold text-[#1f1f1f] num-cell mt-0.5">7.35 tỷ</div>
+                <div class="mt-1 flex items-center justify-center gap-0.5">
+                  <input type="number" id="pillPfmInput" data-pillar="PERFORMANCE" step="1" min="0" max="100" value="50.0" aria-label="Tỷ trọng Performance (%)" class="inline-num-input pillar-pct-input !w-14 !py-0.5 !px-1 text-xs text-[#1e54fc]" />
+                  <span class="text-[11px] font-bold text-[#606060]">%</span>
+                </div>
+              </div>
+              <div class="p-2 rounded-xl bg-[#9624bf]/8 border border-[#9624bf]/20">
+                <div class="text-[11px] font-bold text-[#9624bf]">BRANDING</div>
+                <div id="pillBrdVal" class="text-sm font-extrabold text-[#1f1f1f] num-cell mt-0.5">5.88 tỷ</div>
+                <div class="mt-1 flex items-center justify-center gap-0.5">
+                  <input type="number" id="pillBrdInput" data-pillar="BRANDING" step="1" min="0" max="100" value="40.0" aria-label="Tỷ trọng Branding (%)" class="inline-num-input pillar-pct-input !w-14 !py-0.5 !px-1 text-xs text-[#9624bf]" />
+                  <span class="text-[11px] font-bold text-[#606060]">%</span>
+                </div>
+              </div>
+              <div class="p-2 rounded-xl bg-[#0fcf68]/10 border border-[#0fcf68]/25">
+                <div class="text-[11px] font-bold text-[#087a3d]">TRADE/B2B</div>
+                <div id="pillTrdVal" class="text-sm font-extrabold text-[#1f1f1f] num-cell mt-0.5">1.47 tỷ</div>
+                <div class="mt-1 flex items-center justify-center gap-0.5">
+                  <input type="number" id="pillTrdInput" data-pillar="TRADE" step="1" min="0" max="100" value="10.0" aria-label="Tỷ trọng Trade/B2B (%)" class="inline-num-input pillar-pct-input !w-14 !py-0.5 !px-1 text-xs text-[#087a3d]" />
+                  <span class="text-[11px] font-bold text-[#606060]">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2 space-y-1.5 text-[11px] text-[#606060] leading-snug">
+              <div><strong class="text-[#1e54fc]">PERFORMANCE:</strong> Tập trung hoạt động IMC & Digital cho Vikkafé in Bank / Signature (Seasonal campaign + Promotion).</div>
+              <div><strong class="text-[#9624bf]">BRANDING:</strong> Gồm Vikkafé in Bank / Signature (37% — 5,44 tỷ) và Vikkafé in Flight (3% — 0,44 tỷ) cho các hoạt động Brand, Event & PR.</div>
+              <div><strong class="text-[#087a3d]">TRADE / B2B:</strong> Hoạt động Digital ra mắt dự án & điểm bán B2B (nước suối VikkiSky, Lotteria, Phúc Lộc Thọ…).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Program & Channel Allocation Table (Editable H1 & H2 columns) -->
+      <div class="card-surface rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[#1f1f1f]">Phân bổ Ngân sách theo Kênh bán</h2>
+            <p class="text-xs text-[#606060]">Vikkafé in Bank / Vikkafé Signature · Vikkafé in Flight · B2B (VikkiSky: nước suối + Lotteria + Phúc Lộc Thọ)</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-[#606060]"><span class="w-2.5 h-2.5 rounded-full bg-[#1e54fc]"></span>H1-2027</span>
+            <span class="inline-flex items-center gap-1.5 font-semibold text-[#606060]"><span class="w-2.5 h-2.5 rounded-full bg-[#9624bf]"></span>H2-2027</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#fffde9] text-[11px] uppercase tracking-wider text-[#606060] border-b border-stone-200">
+                <th class="py-3 px-4 font-bold">Mục tiêu / Kênh thương hiệu</th>
+                <th class="py-3 px-4 font-bold text-right">% Ngân sách ✎</th>
+                <th class="py-3 px-4 font-bold text-right">H1-2027 (tỷ)</th>
+                <th class="py-3 px-4 font-bold text-right">H2-2027 (tỷ)</th>
+                <th class="py-3 px-4 font-bold text-right">Tổng FY (tỷ)</th>
+                <th class="py-3 px-4 font-bold w-36">Tỷ trọng H1 / H2</th>
+              </tr>
+            </thead>
+            <tbody id="programTableBody" class="divide-y divide-stone-100 text-sm"></tbody>
+            <tfoot id="programTableFoot" class="bg-[#1f1f1f] text-white font-bold text-sm"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Functional Team Summary Chart & Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card-surface rounded-2xl p-5">
+          <div class="mb-4">
+            <h2 class="text-base font-bold text-[#1f1f1f]">Phân bổ ngân sách MKT theo 5 Bộ phận chức năng (MKT Channel)</h2>
+            <p class="text-xs text-[#606060]">Cập nhật tự động khi điều chỉnh bảng chi tiết hạng mục hoặc chương trình</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="teamBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-[#1f1f1f]">Phân bổ ngân sách MKT theo 5 Bộ phận chức năng (MKT Channel) (FY 2027)</h2>
+            <p id="teamSummarySubtitle" class="text-xs text-[#606060] mb-4">Kỳ hiển thị: Cả năm FY-2027</p>
+            <div id="teamSummaryList" class="space-y-3"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-[#606060] flex-wrap gap-2">
+            <span>Điểm bán H1 → H2: <strong id="footerPosRange" class="text-[#1f1f1f]">349 → 502 điểm</strong></span>
+            <span>Doanh thu H1 → H2: <strong id="footerRevRange" class="text-[#1f1f1f]">58.90 → 88.00 tỷ</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BREAKDOWN & CROSS-TAB ==================== -->
+    <section id="tab-breakdown" class="hidden space-y-6">
+      <!-- Cross-Tabulation Matrix (OLAP) -->
+      <div class="card-surface rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-stone-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-[#1f1f1f]">Ma trận Phân bổ: Mục tiêu × Bộ phận</h2>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#9624bf]/10 text-[#9624bf] border border-[#9624bf]/25">Cross-Tab</span>
+            </div>
+            <p id="matrixSubtitle" class="text-xs text-[#606060] mt-0.5">Kỳ: Cả năm FY-2027 · Chuyển đổi chỉ số để đối chiếu tỷ trọng và chi phí trên mỗi điểm bán</p>
+          </div>
+          <div class="inline-flex flex-wrap items-center bg-[#fffde9] p-1 rounded-lg border border-stone-200 gap-1" role="group" aria-label="Chọn chỉ số ma trận">
+            <button type="button" data-metric="amount" class="matrix-metric-btn active px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white text-[#1f1f1f] shadow-sm">Ngân sách (tỷ)</button>
+            <button type="button" data-metric="totalShare" class="matrix-metric-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-[#606060] hover:text-[#1f1f1f]">% Tổng NS</button>
+            <button type="button" data-metric="rowShare" class="matrix-metric-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-[#606060] hover:text-[#1f1f1f]">% theo Mục tiêu</button>
+            <button type="button" data-metric="perPos" class="matrix-metric-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-[#606060] hover:text-[#1f1f1f]">Triệu / Điểm bán</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#fffde9] text-[11px] uppercase tracking-wider text-[#606060] border-b border-stone-200">
+                <th class="py-3 px-4 font-bold">Mục tiêu</th>
+                <th class="py-3 px-4 font-bold text-right">Digital</th>
+                <th class="py-3 px-4 font-bold text-right">IMC</th>
+                <th class="py-3 px-4 font-bold text-right">Brand</th>
+                <th class="py-3 px-4 font-bold text-right">Event</th>
+                <th class="py-3 px-4 font-bold text-right">PR</th>
+                <th class="py-3 px-4 font-bold text-right bg-stone-100/80 text-[#1f1f1f]">Tổng Mục tiêu</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody" class="divide-y divide-stone-100 text-sm"></tbody>
+            <tfoot id="matrixTableFoot" class="bg-[#1f1f1f] text-white font-bold text-sm"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed Activity Explorer (Editable H1 & H2 per row) -->
+      <div class="card-surface rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-stone-100 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[#1f1f1f]">Chi tiết Hạng mục Thực thi Marketing 2027 (Nhập số tay trực tiếp)</h2>
+              <p class="text-xs text-[#606060]">Sửa trực tiếp cột H1-2027 hoặc H2-2027 để cập nhật tức thì Ma trận, Biểu đồ và Tổng ngân sách</p>
+            </div>
+            <div id="filteredSummaryBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1e54fc]/10 text-[#1e54fc] text-xs font-bold border border-[#1e54fc]/25">
+              <span>Đang hiển thị 7 hạng mục · Tổng FY: 14.69 tỷ</span>
+            </div>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="filterPillar" class="block text-[11px] font-bold uppercase tracking-wider text-[#606060] mb-1">Mục tiêu</label>
+              <select id="filterPillar" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-[#1f1f1f] focus:outline-none focus:ring-2 focus:ring-[#1e54fc]">
+                <option value="ALL">Tất cả mục tiêu (3)</option>
+                <option value="PERFORMANCE">PERFORMANCE</option>
+                <option value="BRANDING">BRANDING</option>
+                <option value="TRADE">TRADE (B2B VikkiSky)</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterTeam" class="block text-[11px] font-bold uppercase tracking-wider text-[#606060] mb-1">Bộ phận (Team)</label>
+              <select id="filterTeam" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-[#1f1f1f] focus:outline-none focus:ring-2 focus:ring-[#1e54fc]">
+                <option value="ALL">Tất cả bộ phận (5)</option>
+                <option value="Digital">Digital</option>
+                <option value="IMC">IMC</option>
+                <option value="Brand">Brand</option>
+                <option value="Event">Event</option>
+                <option value="PR">PR</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterSearch" class="block text-[11px] font-bold uppercase tracking-wider text-[#606060] mb-1">Tìm kiếm hạng mục</label>
+              <div class="relative">
+                <input type="text" id="filterSearch" placeholder="VD: Facebook, Voucher, Khai trương, B2B..." class="w-full rounded-lg border border-stone-300 bg-white pl-8 pr-3 py-2 text-xs text-[#1f1f1f] focus:outline-none focus:ring-2 focus:ring-[#1e54fc]" />
+                <i data-lucide="search" class="w-3.5 h-3.5 text-[#606060] absolute left-2.5 top-2.5"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#fffde9] text-[11px] uppercase tracking-wider text-[#606060] border-b border-stone-200">
+                <th class="py-3 px-4 font-bold">Mục tiêu</th>
+                <th class="py-3 px-4 font-bold">Bộ phận</th>
+                <th class="py-3 px-4 font-bold">Nội dung triển khai</th>
+                <th class="py-3 px-4 font-bold text-right">% Mục tiêu</th>
+                <th class="py-3 px-4 font-bold text-right">% Tổng NS</th>
+                <th class="py-3 px-4 font-bold text-right">H1-2027 (tỷ) ✎</th>
+                <th class="py-3 px-4 font-bold text-right">H2-2027 (tỷ) ✎</th>
+                <th class="py-3 px-4 font-bold text-right">FY-2027 (tỷ)</th>
+              </tr>
+            </thead>
+            <tbody id="detailTableBody" class="divide-y divide-stone-100 text-sm"></tbody>
+            <tfoot id="detailTableFoot" class="bg-stone-100 text-[#1f1f1f] font-bold text-sm border-t-2 border-stone-200"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WHAT-IF SIMULATOR ==================== -->
+    <section id="tab-simulator" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sliders + Direct Numeric Inputs Panel -->
+        <div class="lg:col-span-5 card-surface rounded-2xl p-5 space-y-5">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-[#1f1f1f]">Tham số Giả lập 2027</h2>
+              <p class="text-xs text-[#606060]">Kéo thanh trượt hoặc nhập trực tiếp con số mong muốn</p>
+            </div>
+            <button type="button" id="btnResetSim" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#fffde9] text-[#606060] border border-stone-200 hover:text-[#1f1f1f] transition">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Mặc định</span>
+            </button>
+          </div>
+
+          <!-- Param 1: Revenue -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-[#1f1f1f]">Doanh thu Dự phóng 2027 (tỷ)</span>
+              <input type="number" id="simRevNum" min="10" max="500" step="0.5" value="146.9" aria-label="Doanh thu dự phóng giả lập" class="sim-num-input text-[#1e54fc]" />
+            </div>
+            <input type="range" id="simRev" min="80" max="250" step="0.5" value="146.9" class="w-full" />
+            <div class="flex justify-between text-[11px] text-[#606060] mt-0.5">
+              <span>80 tỷ</span>
+              <span>Gốc: 146.9 tỷ</span>
+              <span>250 tỷ</span>
+            </div>
+          </div>
+
+          <!-- Param 2: Marketing Ratio -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-[#1f1f1f]">Tỷ lệ Ngân sách / Doanh thu (%)</span>
+              <input type="number" id="simRatioNum" min="1" max="40" step="0.5" value="10.0" aria-label="Tỷ lệ ngân sách giả lập" class="sim-num-input text-[#9624bf]" />
+            </div>
+            <input type="range" id="simRatio" min="5" max="20" step="0.5" value="10" class="w-full" />
+            <div class="flex justify-between text-[11px] text-[#606060] mt-0.5">
+              <span>5.0%</span>
+              <span>Gốc: 10.0%</span>
+              <span>20.0%</span>
+            </div>
+          </div>
+
+          <!-- Param 3: H1 Split -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-[#1f1f1f]">Tỷ trọng H1-2027 (%)</span>
+              <div class="flex items-center gap-1.5">
+                <input type="number" id="simH1Num" min="10" max="90" step="0.5" value="40.1" aria-label="Tỷ trọng H1 giả lập" class="sim-num-input text-[#1f1f1f]" />
+                <span id="simH2Remain" class="text-[11px] text-[#606060] num-cell">H2: 59.9%</span>
+              </div>
+            </div>
+            <input type="range" id="simH1" min="25" max="60" step="0.5" value="40.1" class="w-full" />
+            <div class="flex justify-between text-[11px] text-[#606060] mt-0.5">
+              <span>25% H1</span>
+              <span>Gốc: 40.1%</span>
+              <span>60% H1</span>
+            </div>
+          </div>
+
+          <!-- Pillar Split -->
+          <div class="pt-3 border-t border-stone-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#1f1f1f]">Tỷ trọng 3 Mục tiêu (Tổng = 100%)</span>
+              <span class="text-[11px] text-[#606060]">Trade tự động cân bằng</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold mb-1">
+                <span class="text-[#1e54fc]">PERFORMANCE (%)</span>
+                <input type="number" id="simPfmNum" min="10" max="85" step="1" value="50" aria-label="Tỷ trọng Performance" class="sim-num-input text-[#1e54fc]" />
+              </div>
+              <input type="range" id="simPfmPct" min="20" max="75" step="1" value="50" class="w-full" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold mb-1">
+                <span class="text-[#9624bf]">BRANDING (%)</span>
+                <input type="number" id="simBrdNum" min="5" max="75" step="1" value="40" aria-label="Tỷ trọng Branding" class="sim-num-input text-[#9624bf]" />
+              </div>
+              <input type="range" id="simBrdPct" min="10" max="60" step="1" value="40" class="w-full" />
+            </div>
+            <div class="flex items-center justify-between bg-[#0fcf68]/12 border border-[#0fcf68]/35 rounded-lg px-3 py-2">
+              <span class="text-xs font-bold text-[#087a3d]">TRADE / B2B (VikkiSky)</span>
+              <span id="simTrdPctLabel" class="text-xs font-extrabold text-[#087a3d] num-cell">10%</span>
+            </div>
+          </div>
+
+          <!-- Apply to Main Plan CTA -->
+          <button type="button" id="btnApplySim" class="w-full py-2.5 px-4 rounded-xl vk-gradient-bar text-white font-bold text-xs sm:text-sm shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span>Áp dụng kịch bản này vào bảng chính</span>
+          </button>
+        </div>
+
+        <!-- Simulation Results Panel -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Delta Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="card-surface rounded-2xl p-4">
+              <div class="text-xs font-bold text-[#606060]">Tổng Ngân sách Giả lập</div>
+              <div id="simTotalBudget" class="text-2xl font-extrabold text-[#1e54fc] num-cell mt-1">14.69 tỷ</div>
+              <div id="simTotalDelta" class="text-xs font-medium text-[#606060] mt-1">Chênh lệch: 0.00 tỷ (0.0%)</div>
+            </div>
+            <div class="card-surface rounded-2xl p-4">
+              <div class="text-xs font-bold text-[#606060]">Ngân sách H1-2027</div>
+              <div id="simH1Budget" class="text-2xl font-extrabold text-[#1f1f1f] num-cell mt-1">5.89 tỷ</div>
+              <div id="simH1Delta" class="text-xs font-medium text-[#606060] mt-1">Gốc: 5.89 tỷ</div>
+            </div>
+            <div class="card-surface rounded-2xl p-4">
+              <div class="text-xs font-bold text-[#606060]">Ngân sách H2-2027</div>
+              <div id="simH2Budget" class="text-2xl font-extrabold text-[#1f1f1f] num-cell mt-1">8.80 tỷ</div>
+              <div id="simH2Delta" class="text-xs font-medium text-[#606060] mt-1">Gốc: 8.80 tỷ</div>
+            </div>
+          </div>
+
+          <!-- Comparison Chart -->
+          <div class="card-surface rounded-2xl p-5">
+            <div class="mb-3">
+              <h3 class="text-base font-bold text-[#1f1f1f]">So sánh Ngân sách theo Bộ phận: Kế hoạch Gốc vs Giả lập</h3>
+              <p class="text-xs text-[#606060]">Quy đổi theo tỷ trọng nội bộ từng mục tiêu (PERFORMANCE: 60% Digital / 40% IMC; BRANDING: 20% Brand / 30% Event / 50% PR; TRADE: 100% Digital)</p>
+            </div>
+            <div class="relative h-64">
+              <canvas id="simChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Simulated Functional Table -->
+          <div class="card-surface rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-[#fffde9] text-[11px] uppercase tracking-wider text-[#606060] border-b border-stone-200">
+                    <th class="py-2.5 px-4 font-bold">Bộ phận</th>
+                    <th class="py-2.5 px-4 font-bold text-right">Kế hoạch Gốc (tỷ)</th>
+                    <th class="py-2.5 px-4 font-bold text-right">Giả lập FY (tỷ)</th>
+                    <th class="py-2.5 px-4 font-bold text-right">Giả lập H1 (tỷ)</th>
+                    <th class="py-2.5 px-4 font-bold text-right">Giả lập H2 (tỷ)</th>
+                    <th class="py-2.5 px-4 font-bold text-right">Chênh lệch</th>
+                  </tr>
+                </thead>
+                <tbody id="simTableBody" class="divide-y divide-stone-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#1f1f1f] text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 border border-white/10">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0fcf68]"></i>
+    <span id="toastMsg">Đã cập nhật dữ liệu</span>
+  </div>
+
+  <script>
+    // Configure Chart.js global font to Be Vietnam Pro
+    if (window.Chart) {
+      Chart.defaults.font.family = "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif";
+      Chart.defaults.color = '#606060';
+    }
+
+    // ==================== VIKKAFÉ BRAND PALETTE ====================
+    const VK = {
+      blue: '#1e54fc',
+      purple: '#9624bf',
+      red: '#ff3f30',
+      amber: '#ffb35c',
+      green: '#0fcf68',
+      gray: '#606060',
+      cream: '#fffde9'
+    };
+
+    // ==================== DEFAULT IMMUTABLE SNAPSHOT ====================
+    const DEFAULT_METRICS = {
+      pos2026: 170,
+      pos2027: 502,
+      posH1: 349,
+      posH2: 502,
+      rev2026: 28.00,
+      rev2027Base: 82.68,
+      rev2027Proj: 146.90,
+      revH1: 58.90,
+      revH2: 88.00,
+      infly2026: 100,
+      infly2027: 145
+    };
+
+    const DEFAULT_PROGRAMS = [
+      {
+        id: 'pfm_vib',
+        pillar: 'PERFORMANCE',
+        pillarKey: 'PERFORMANCE',
+        channel: 'Vikkafé in Bank / Vikkafé Signature',
+        name: 'PERFORMANCE: Seasonal campaign + Promotion',
+        h1: 5.89 * 0.50,
+        h2: 8.80 * 0.50,
+        badgeStyle: 'background:#1e54fc14;color:#1e54fc;border-color:#1e54fc40;'
+      },
+      {
+        id: 'brd_vib',
+        pillar: 'BRANDING',
+        pillarKey: 'BRANDING',
+        channel: 'Vikkafé in Bank / Vikkafé Signature',
+        name: 'BRANDING: Event + PR',
+        h1: 5.89 * 0.37,
+        h2: 8.80 * 0.37,
+        badgeStyle: 'background:#9624bf14;color:#9624bf;border-color:#9624bf40;'
+      },
+      {
+        id: 'brd_infly',
+        pillar: 'BRANDING',
+        pillarKey: 'BRANDING',
+        channel: 'Vikkafé in Flight (145 tàu bay Vietjet)',
+        name: 'BRANDING: Event + PR (Vikkafé in Flight)',
+        h1: 5.89 * 0.03,
+        h2: 8.80 * 0.03,
+        badgeStyle: 'background:#9624bf14;color:#9624bf;border-color:#9624bf40;'
+      },
+      {
+        id: 'trade_b2b',
+        pillar: 'TRADE',
+        pillarKey: 'TRADE',
+        channel: 'B2B (VikkiSky · TBU)',
+        name: 'TRADE / B2B: Truyền thông ra mắt & điểm bán B2B (Dự án nước suối VikkiSky, Lotteria, Phúc Lộc Thọ)',
+        h1: 5.89 * 0.10,
+        h2: 8.80 * 0.10,
+        badgeStyle: 'background:#0fcf681a;color:#087a3d;border-color:#0fcf6855;'
+      }
+    ];
+
+    const DEFAULT_ACTIVITIES = [
+      {
+        id: 'act_1',
+        pillar: 'PERFORMANCE',
+        team: 'Digital',
+        desc: 'Xây dựng Website, Tích hợp App Vikki, Quảng cáo Mạng xã hội, Digital Ads (Vikkafé in Bank / Signature)',
+        h1: 1.766,
+        h2: 2.639
+      },
+      {
+        id: 'act_2',
+        pillar: 'PERFORMANCE',
+        team: 'IMC',
+        desc: 'Sản xuất KV/POSM cho sản phẩm: Menu, Combo, CTKM, Membership Rewards…',
+        h1: 1.178,
+        h2: 1.760
+      },
+      {
+        id: 'act_4',
+        pillar: 'BRANDING',
+        team: 'Brand',
+        desc: 'Sản xuất KV/POSM ra mắt điểm bán mới, mẫu quà tặng, vật phẩm thương mại theo mùa, bảo hộ hình ảnh thương hiệu, giải thưởng…',
+        h1: 0.470,
+        h2: 0.701
+      },
+      {
+        id: 'act_5',
+        pillar: 'BRANDING',
+        team: 'Event',
+        desc: 'Khai trương, sự kiện ra mắt điểm bán mới.',
+        h1: 0.709,
+        h2: 1.059
+      },
+      {
+        id: 'act_6',
+        pillar: 'BRANDING',
+        team: 'PR',
+        desc: 'Danh sách báo chí, Truyền thông báo chí, Quan hệ báo chí cho thương hiệu, sản phẩm.',
+        h1: 1.178,
+        h2: 1.760
+      },
+      {
+        id: 'act_7',
+        pillar: 'TRADE',
+        team: 'Digital',
+        desc: 'Hoạt động Digital ra mắt dự án & điểm bán B2B (nước suối VikkiSky, Lotteria, Phúc Lộc Thọ…).',
+        h1: 0.589,
+        h2: 0.881
+      }
+    ];
+
+    const TEAM_META = [
+      { name: 'Digital', color: VK.blue, desc: 'Xây dựng Website, Tích hợp App Vikki, Quảng cáo Mạng xã hội, Digital Ads & chiến dịch B2B cho nước suối VikkiSky.' },
+      { name: 'IMC', color: VK.purple, desc: 'Sản xuất KV/POSM cho sản phẩm: Menu, Combo, CTKM, Membership Rewards…' },
+      { name: 'PR', color: VK.red, desc: 'Danh sách báo chí, Truyền thông báo chí, Quan hệ báo chí cho thương hiệu, sản phẩm.' },
+      { name: 'Event', color: VK.amber, desc: 'Khai trương, sự kiện ra mắt điểm bán mới.' },
+      { name: 'Brand', color: VK.green, desc: 'Sản xuất KV/POSM ra mắt điểm bán mới, mẫu quà tặng, vật phẩm thương mại theo mùa, bảo hộ hình ảnh thương hiệu, giải thưởng…' }
+    ];
+
+    const TEAM_ORDER = ['Digital', 'IMC', 'Brand', 'Event', 'PR'];
+    const PILLAR_ORDER = ['PERFORMANCE', 'BRANDING', 'TRADE'];
+
+    // ==================== MUTABLE LIVE STATE ====================
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    const state = {
+      activeTab: 'overview',
+      period: 'FY', // 'FY' | 'H1' | 'H2'
+      matrixMetric: 'amount',
+      filterPillar: 'ALL',
+      filterTeam: 'ALL',
+      filterSearch: '',
+      isEdited: false,
+      metrics: cloneData(DEFAULT_METRICS),
+      programs: cloneData(DEFAULT_PROGRAMS),
+      activities: cloneData(DEFAULT_ACTIVITIES),
+      sim: {
+        rev: 146.9,
+        ratio: 10.0,
+        h1Pct: 40.1,
+        pfmPct: 50,
+        brdPct: 40
+      }
+    };
+
+    const charts = {
+      growth: null,
+      pillar: null,
+      teamBar: null,
+      sim: null
+    };
+
+    // ==================== HELPERS ====================
+    function fmt(num, digits = 2) {
+      if (Number.isNaN(num) || !Number.isFinite(num)) return (0).toFixed(digits);
+      return Number(num).toFixed(digits);
+    }
+
+    function getVal(item) {
+      if (state.period === 'H1') return item.h1;
+      if (state.period === 'H2') return item.h2;
+      return item.h1 + item.h2;
+    }
+
+    function getTotalBudget(period = state.period) {
+      return state.activities.reduce((s, a) => {
+        if (period === 'H1') return s + a.h1;
+        if (period === 'H2') return s + a.h2;
+        return s + a.h1 + a.h2;
+      }, 0);
+    }
+
+    function getPeriodLabel() {
+      if (state.period === 'H1') return 'H1-2027';
+      if (state.period === 'H2') return 'H2-2027';
+      return 'Cả năm FY-2027';
+    }
+
+    function getPeriodPos() {
+      return state.period === 'H1' ? state.metrics.posH1 : state.metrics.pos2027;
+    }
+
+    function getPeriodRev() {
+      if (state.period === 'H1') return state.metrics.revH1;
+      if (state.period === 'H2') return state.metrics.revH2;
+      return state.metrics.rev2027Proj;
+    }
+
+    function markEdited() {
+      state.isEdited = true;
+      document.getElementById('editedBadge').classList.remove('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-enter');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('toast-enter');
+      }, 2800);
+    }
+
+    // Sync Pillar totals when a Program row is edited -> scales activities inside that pillar proportionally
+    function syncActivitiesFromPrograms(pillarKey) {
+      const progH1 = state.programs.filter(p => p.pillarKey === pillarKey).reduce((s, p) => s + p.h1, 0);
+      const progH2 = state.programs.filter(p => p.pillarKey === pillarKey).reduce((s, p) => s + p.h2, 0);
+      const acts = state.activities.filter(a => a.pillar === pillarKey);
+      const curH1 = acts.reduce((s, a) => s + a.h1, 0);
+      const curH2 = acts.reduce((s, a) => s + a.h2, 0);
+      acts.forEach((a, idx) => {
+        if (curH1 > 0) a.h1 = (a.h1 / curH1) * progH1;
+        else a.h1 = idx === 0 ? progH1 : 0;
+        if (curH2 > 0) a.h2 = (a.h2 / curH2) * progH2;
+        else a.h2 = idx === 0 ? progH2 : 0;
+      });
+    }
+
+    // Sync Program totals when an Activity row is edited -> scales programs inside that pillar proportionally
+    function syncProgramsFromActivities(pillarKey) {
+      const actH1 = state.activities.filter(a => a.pillar === pillarKey).reduce((s, a) => s + a.h1, 0);
+      const actH2 = state.activities.filter(a => a.pillar === pillarKey).reduce((s, a) => s + a.h2, 0);
+      const progs = state.programs.filter(p => p.pillarKey === pillarKey);
+      const curH1 = progs.reduce((s, p) => s + p.h1, 0);
+      const curH2 = progs.reduce((s, p) => s + p.h2, 0);
+      progs.forEach((p, idx) => {
+        if (curH1 > 0) p.h1 = (p.h1 / curH1) * actH1;
+        else p.h1 = idx === 0 ? actH1 : 0;
+        if (curH2 > 0) p.h2 = (p.h2 / curH2) * actH2;
+        else p.h2 = idx === 0 ? actH2 : 0;
+      });
+    }
+
+    // ==================== RENDER OVERVIEW ====================
+    function renderKPIs() {
+      const revInput = document.getElementById('kpiRevInput');
+      const posInput = document.getElementById('kpiPosInput');
+      const inflyInput = document.getElementById('kpiInflyInput');
+
+      const rev = getPeriodRev();
+      const bud = getTotalBudget(state.period);
+      const budFY = getTotalBudget('FY');
+      const budH1 = getTotalBudget('H1');
+      const budH2 = getTotalBudget('H2');
+      const pos = getPeriodPos();
+      const infly = state.metrics.infly2027;
+
+      if (document.activeElement !== revInput) revInput.value = fmt(rev, 2);
+      if (document.activeElement !== posInput) posInput.value = Math.round(pos);
+      if (document.activeElement !== inflyInput) inflyInput.value = Math.round(infly);
+
+      document.getElementById('kpiBudget').textContent = fmt(bud, 2);
+
+      const fyRatio = state.metrics.rev2027Proj > 0 ? (budFY / state.metrics.rev2027Proj) * 100 : 0;
+      document.getElementById('headerRatioBadge').textContent = `${fmt(fyRatio, 1)}% Doanh thu`;
+      const ratioInput = document.getElementById('kpiBudgetRatioInput');
+      if (ratioInput && document.activeElement !== ratioInput) {
+        ratioInput.value = fmt(fyRatio, 1);
+      }
+
+      const kpiRevSub = document.getElementById('kpiRevenueSub');
+      const kpiBudgetSub = document.getElementById('kpiBudgetSub');
+      const kpiPosSub = document.getElementById('kpiPosSub');
+
+      const growthRev = state.metrics.rev2026 > 0 ? state.metrics.rev2027Proj / state.metrics.rev2026 : 0;
+      const growthPos = state.metrics.pos2026 > 0 ? pos / state.metrics.pos2026 : 0;
+      const posPct = growthPos * 100;
+      const inflyGrowth = state.metrics.infly2026 > 0 ? ((infly - state.metrics.infly2026) / state.metrics.infly2026) * 100 : 0;
+
+      if (state.period === 'H1') {
+        const revShare = state.metrics.rev2027Proj > 0 ? (rev / state.metrics.rev2027Proj) * 100 : 0;
+        const budRevRatio = rev > 0 ? (bud / rev) * 100 : 0;
+        kpiRevSub.innerHTML = `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#1e54fc]/12 text-[#1e54fc] font-bold">${fmt(revShare, 1)}%</span><span>tỷ trọng doanh thu cả năm (${fmt(state.metrics.rev2027Proj, 2)} tỷ)</span>`;
+        kpiBudgetSub.textContent = `DT năm · H1: ${fmt(budRevRatio, 1)}% DT H1`;
+        kpiPosSub.innerHTML = `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#0fcf68]/15 text-[#087a3d] font-bold">${fmt(growthPos, 2)}x</span><span>so với 2026 (170 điểm) · +${Math.round(pos - 170)} điểm</span>`;
+      } else if (state.period === 'H2') {
+        const revShare = state.metrics.rev2027Proj > 0 ? (rev / state.metrics.rev2027Proj) * 100 : 0;
+        const budRevRatio = rev > 0 ? (bud / rev) * 100 : 0;
+        kpiRevSub.innerHTML = `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#1e54fc]/12 text-[#1e54fc] font-bold">${fmt(revShare, 1)}%</span><span>tỷ trọng doanh thu cả năm (H1: ${fmt(state.metrics.revH1, 2)} tỷ)</span>`;
+        kpiBudgetSub.textContent = `DT năm · H2: ${fmt(budRevRatio, 1)}% DT H2`;
+        kpiPosSub.innerHTML = `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#0fcf68]/15 text-[#087a3d] font-bold">+${Math.round(pos - state.metrics.posH1)}</span><span>điểm bán mở mới trong H2 (${Math.round(state.metrics.posH1)} → ${Math.round(pos)})</span>`;
+      } else {
+        kpiRevSub.innerHTML = `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#0fcf68]/15 text-[#087a3d] font-bold mr-1">tăng ${fmt(growthRev, 2)} lần</span><span>so với mức 28 tỷ năm 2026; phân bổ H1: ${fmt(state.metrics.revH1, 2)} tỷ | H2: ${fmt(state.metrics.revH2, 2)} tỷ</span>`;
+        kpiBudgetSub.textContent = `doanh thu dự phóng 2027; H1: ${fmt(budH1, 2)} tỷ | H2: ${fmt(budH2, 2)} tỷ`;
+        kpiPosSub.innerHTML = `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#0fcf68]/15 text-[#087a3d] font-bold mr-1">tăng ${fmt(growthPos, 2)} lần</span><span>so với 170 điểm năm 2026; phân bổ H1 đạt <strong class="text-[#1f1f1f]">${Math.round(state.metrics.posH1)} điểm</strong></span>`;
+      }
+
+      document.getElementById('kpiInflyGrowth').textContent = `${inflyGrowth >= 0 ? '+' : ''}${fmt(inflyGrowth, 0)}%`;
+
+      document.getElementById('footerPosRange').textContent = `${Math.round(state.metrics.posH1)} → ${Math.round(state.metrics.pos2027)} điểm`;
+      document.getElementById('footerRevRange').textContent = `${fmt(state.metrics.revH1, 2)} → ${fmt(state.metrics.revH2, 2)} tỷ`;
+    }
+
+    function getTeamTotals() {
+      return TEAM_META.map(tm => {
+        const items = state.activities.filter(a => a.team === tm.name);
+        const h1 = items.reduce((s, a) => s + a.h1, 0);
+        const h2 = items.reduce((s, a) => s + a.h2, 0);
+        return { name: tm.name, color: tm.color, desc: tm.desc, h1, h2, fy: h1 + h2 };
+      });
+    }
+
+    function renderOverviewCharts() {
+      const pfmSum = state.activities.filter(a => a.pillar === 'PERFORMANCE').reduce((s, a) => s + getVal(a), 0);
+      const brdSum = state.activities.filter(a => a.pillar === 'BRANDING').reduce((s, a) => s + getVal(a), 0);
+      const trdSum = state.activities.filter(a => a.pillar === 'TRADE').reduce((s, a) => s + getVal(a), 0);
+      const totalSum = pfmSum + brdSum + trdSum;
+
+      document.getElementById('pillarChartSubtitle').textContent = `Kỳ: ${getPeriodLabel()} (Tổng ${fmt(totalSum, 2)} tỷ)`;
+      document.getElementById('pillPfmVal').textContent = `${fmt(pfmSum, 2)} tỷ`;
+      document.getElementById('pillBrdVal').textContent = `${fmt(brdSum, 2)} tỷ`;
+      document.getElementById('pillTrdVal').textContent = `${fmt(trdSum, 2)} tỷ`;
+      const setPillInput = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = fmt(val, 1);
+      };
+      setPillInput('pillPfmInput', totalSum > 0 ? (pfmSum / totalSum) * 100 : 0);
+      setPillInput('pillBrdInput', totalSum > 0 ? (brdSum / totalSum) * 100 : 0);
+      setPillInput('pillTrdInput', totalSum > 0 ? (trdSum / totalSum) * 100 : 0);
+
+      // 1. Growth Trajectory Chart
+      const growthCtx = document.getElementById('growthChart').getContext('2d');
+      if (charts.growth) charts.growth.destroy();
+      charts.growth = new Chart(growthCtx, {
+        type: 'bar',
+        data: {
+          labels: ['2026 (Thực hiện)', 'H1-2027 (Dự phóng)', 'H2-2027 (Dự phóng)', 'FY-2027 (Mục tiêu)'],
+          datasets: [
+            {
+              label: 'Doanh thu (tỷ VNĐ)',
+              data: [state.metrics.rev2026, state.metrics.revH1, state.metrics.revH2, state.metrics.rev2027Proj],
+              backgroundColor: ['#b5b5b5', '#6b8eff', '#9624bf', '#1e54fc'],
+              borderRadius: 6,
+              yAxisID: 'y',
+              order: 2
+            },
+            {
+              label: 'Điểm bán (POS)',
+              data: [state.metrics.pos2026, state.metrics.posH1, state.metrics.pos2027, state.metrics.pos2027],
+              type: 'line',
+              borderColor: VK.green,
+              backgroundColor: VK.green,
+              borderWidth: 2.8,
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5,
+              tension: 0.25,
+              yAxisID: 'y1',
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ctx.dataset.yAxisID === 'y' ? `Doanh thu: ${fmt(ctx.parsed.y, 2)} tỷ` : `Điểm bán: ${Math.round(ctx.parsed.y)} điểm`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: { position: 'left', beginAtZero: true, title: { display: true, text: 'Tỷ VNĐ', font: { size: 11 } }, grid: { color: '#f3f1e5' } },
+            y1: { position: 'right', beginAtZero: true, suggestedMax: 600, title: { display: true, text: 'Điểm bán', font: { size: 11 } }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      // 2. Pillar Doughnut
+      const pillarCtx = document.getElementById('pillarChart').getContext('2d');
+      if (charts.pillar) charts.pillar.destroy();
+      charts.pillar = new Chart(pillarCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['PERFORMANCE', 'BRANDING', 'TRADE/B2B'],
+          datasets: [{
+            data: [Number(pfmSum.toFixed(2)), Number(brdSum.toFixed(2)), Number(trdSum.toFixed(2))],
+            backgroundColor: [VK.blue, VK.purple, VK.green],
+            borderWidth: 2.5,
+            borderColor: '#ffffff',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const val = ctx.parsed;
+                  const pct = totalSum > 0 ? (val / totalSum) * 100 : 0;
+                  return `${ctx.label}: ${fmt(val, 2)} tỷ (${fmt(pct, 1)}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // 3. Team Stacked Bar (with inline value labels inside bars & total at right end)
+      const teamTotals = getTeamTotals();
+      const totalFY = getTotalBudget('FY');
+      const teamCtx = document.getElementById('teamBarChart').getContext('2d');
+      if (charts.teamBar) charts.teamBar.destroy();
+
+      const barValuePlugin = {
+        id: 'barValueLabels',
+        afterDatasetsDraw(chart) {
+          const { ctx, data } = chart;
+          ctx.save();
+          ctx.textBaseline = 'middle';
+
+          // Draw inside each stacked bar segment
+          data.datasets.forEach((ds, dsIdx) => {
+            const meta = chart.getDatasetMeta(dsIdx);
+            if (meta.hidden) return;
+            meta.data.forEach((bar, i) => {
+              const val = ds.data[i];
+              if (!val || val <= 0) return;
+              const segWidth = Math.abs(bar.x - bar.base);
+              if (segWidth >= 30) {
+                const isDimmed = (dsIdx === 0 && state.period === 'H2') || (dsIdx === 1 && state.period === 'H1');
+                ctx.fillStyle = isDimmed ? '#444444' : '#ffffff';
+                ctx.font = "700 11px 'Be Vietnam Pro', sans-serif";
+                ctx.textAlign = 'center';
+                const centerX = (bar.x + bar.base) / 2;
+                ctx.fillText(fmt(val, 2), centerX, bar.y);
+              }
+            });
+          });
+
+          // Draw total FY label at the right end of each bar
+          const lastMeta = chart.getDatasetMeta(data.datasets.length - 1);
+          if (lastMeta && !lastMeta.hidden) {
+            lastMeta.data.forEach((bar, i) => {
+              const tot = (data.datasets[0].data[i] || 0) + (data.datasets[1].data[i] || 0);
+              if (tot <= 0) return;
+              ctx.fillStyle = '#1f1f1f';
+              ctx.font = "800 11px 'Be Vietnam Pro', sans-serif";
+              ctx.textAlign = 'left';
+              ctx.fillText(`${fmt(tot, 2)} tỷ`, bar.x + 6, bar.y);
+            });
+          }
+          ctx.restore();
+        }
+      };
+
+      charts.teamBar = new Chart(teamCtx, {
+        type: 'bar',
+        data: {
+          labels: teamTotals.map(t => `${t.name} (${fmt(totalFY > 0 ? (t.fy / totalFY) * 100 : 0, 0)}%)`),
+          datasets: [
+            {
+              label: 'H1-2027 (tỷ)',
+              data: teamTotals.map(t => Number(t.h1.toFixed(2))),
+              backgroundColor: state.period === 'H2' ? '#d4d4d4' : VK.blue,
+              borderRadius: 4
+            },
+            {
+              label: 'H2-2027 (tỷ)',
+              data: teamTotals.map(t => Number(t.h2.toFixed(2))),
+              backgroundColor: state.period === 'H1' ? '#d4d4d4' : VK.purple,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 54 } },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmt(ctx.parsed.x, 2)} tỷ` } }
+          },
+          scales: {
+            x: { stacked: true, beginAtZero: true, title: { display: true, text: 'Ngân sách (tỷ VNĐ)', font: { size: 11 } }, grid: { color: '#f3f1e5' } },
+            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 12, weight: '600' } } }
+          }
+        },
+        plugins: [barValuePlugin]
+      });
+    }
+
+    function renderProgramTable() {
+      const tbody = document.getElementById('programTableBody');
+      const sumH1 = state.programs.reduce((s, p) => s + p.h1, 0);
+      const sumH2 = state.programs.reduce((s, p) => s + p.h2, 0);
+      const sumFY = sumH1 + sumH2;
+
+      tbody.innerHTML = state.programs.map(p => {
+        const fy = p.h1 + p.h2;
+        const budShare = sumFY > 0 ? (fy / sumFY) * 100 : 0;
+        const h1Pct = fy > 0 ? (p.h1 / fy) * 100 : 0;
+        const h2Pct = fy > 0 ? 100 - h1Pct : 0;
+
+        return `
+          <tr class="hover:bg-[#fffde9]/60 transition">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border" style="${p.badgeStyle}">${p.pillar}</span>
+                <span class="font-bold text-[#1f1f1f] text-xs sm:text-sm">${p.channel}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-1">
+                <input type="number" step="0.5" min="0" max="100" value="${fmt(budShare, 1)}" data-prog-id="${p.id}" aria-label="% Ngân sách ${p.channel}" class="inline-num-input prog-pct-input !w-16 text-xs sm:text-sm text-[#1e54fc]" />
+                <span class="text-xs font-bold text-[#606060]">%</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right num-cell ${state.period === 'H1' ? 'font-bold text-[#1e54fc] bg-[#1e54fc]/5' : 'text-[#1f1f1f]'}">${fmt(p.h1, 2)}</td>
+            <td class="py-3 px-4 text-right num-cell ${state.period === 'H2' ? 'font-bold text-[#9624bf] bg-[#9624bf]/5' : 'text-[#1f1f1f]'}">${fmt(p.h2, 2)}</td>
+            <td class="py-3 px-4 text-right num-cell font-extrabold text-[#1f1f1f]">${fmt(fy, 2)}</td>
+            <td class="py-3 px-4">
+              <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden flex" title="H1: ${fmt(h1Pct,1)}% | H2: ${fmt(h2Pct,1)}%">
+                <div style="width:${h1Pct}%;background:${VK.blue}"></div>
+                <div style="width:${h2Pct}%;background:${VK.purple}"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const totH1Pct = sumFY > 0 ? (sumH1 / sumFY) * 100 : 0;
+      const totH2Pct = sumFY > 0 ? 100 - totH1Pct : 0;
+
+      document.getElementById('programTableFoot').innerHTML = `
+        <tr>
+          <td class="py-3 px-4">TỔNG CỘNG NGÂN SÁCH MARKETING 2027</td>
+          <td class="py-3 px-4 text-right num-cell">100.0%</td>
+          <td class="py-3 px-4 text-right num-cell">${fmt(sumH1, 2)}</td>
+          <td class="py-3 px-4 text-right num-cell">${fmt(sumH2, 2)}</td>
+          <td class="py-3 px-4 text-right num-cell text-[#ffb35c]">${fmt(sumFY, 2)}</td>
+          <td class="py-3 px-4">
+            <div class="w-full h-2 rounded-full bg-stone-700 overflow-hidden flex">
+              <div style="width:${totH1Pct}%;background:${VK.blue}"></div>
+              <div style="width:${totH2Pct}%;background:${VK.green}"></div>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderTeamSummaryList() {
+      const teamTotals = getTeamTotals();
+      const total = teamTotals.reduce((s, t) => s + getVal(t), 0);
+      document.getElementById('teamSummarySubtitle').textContent = `Kỳ hiển thị: ${getPeriodLabel()} (Tổng ${fmt(total, 2)} tỷ)`;
+
+      document.getElementById('teamSummaryList').innerHTML = teamTotals.map(t => {
+        const val = getVal(t);
+        const pct = total > 0 ? (val / total) * 100 : 0;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${t.color}"></span>
+                <span class="font-bold text-[#1f1f1f]">${t.name}</span>
+              </div>
+              <div class="num-cell">
+                <span class="font-bold text-[#1f1f1f]">${fmt(val, 2)} tỷ</span>
+                <span class="text-[#606060] ml-1">(${fmt(pct, 1)}%)</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background-color: ${t.color}"></div>
+            </div>
+            <p class="text-[11px] text-[#606060] mt-1 leading-snug">${t.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== RENDER TAB 2: MATRIX & DETAILS ====================
+    function renderCrossTabMatrix() {
+      const pos = getPeriodPos();
+      const grandTotal = getTotalBudget(state.period);
+
+      document.getElementById('matrixSubtitle').textContent = `Kỳ: ${getPeriodLabel()} · Điểm bán quy chiếu: ${Math.round(pos)} điểm`;
+
+      const grid = {};
+      const rowTotals = {};
+      const colTotals = {};
+      TEAM_ORDER.forEach(t => colTotals[t] = 0);
+      PILLAR_ORDER.forEach(p => {
+        grid[p] = {};
+        rowTotals[p] = 0;
+        TEAM_ORDER.forEach(t => grid[p][t] = 0);
+      });
+
+      state.activities.forEach(a => {
+        const v = getVal(a);
+        grid[a.pillar][a.team] += v;
+        rowTotals[a.pillar] += v;
+        colTotals[a.team] += v;
+      });
+
+      function formatCell(val, rowSum) {
+        if (val <= 0) return `<span class="text-stone-300">—</span>`;
+        if (state.matrixMetric === 'amount') return `<span class="font-bold text-[#1f1f1f]">${fmt(val, 2)} tỷ</span>`;
+        if (state.matrixMetric === 'totalShare') return `<span class="font-bold text-[#1e54fc]">${fmt(grandTotal > 0 ? (val / grandTotal) * 100 : 0, 1)}%</span>`;
+        if (state.matrixMetric === 'rowShare') return `<span class="font-bold text-[#9624bf]">${fmt(rowSum > 0 ? (val / rowSum) * 100 : 0, 1)}%</span>`;
+        return `<span class="font-bold text-[#087a3d]">${fmt(pos > 0 ? (val * 1000) / pos : 0, 2)} tr</span>`;
+      }
+
+      const pillarStyle = {
+        PERFORMANCE: 'background:#1e54fc14;color:#1e54fc;border-color:#1e54fc40;',
+        BRANDING: 'background:#9624bf14;color:#9624bf;border-color:#9624bf40;',
+        TRADE: 'background:#0fcf681a;color:#087a3d;border-color:#0fcf6855;'
+      };
+
+      document.getElementById('matrixTableBody').innerHTML = PILLAR_ORDER.map(p => {
+        const rSum = rowTotals[p];
+        const cells = TEAM_ORDER.map(t => {
+          const val = grid[p][t];
+          return `<td class="py-3.5 px-4 text-right num-cell ${val > 0 ? 'bg-[#fffde9]/60' : ''}">${formatCell(val, rSum)}</td>`;
+        }).join('');
+        return `
+          <tr class="hover:bg-[#fffde9]/50 transition">
+            <td class="py-3.5 px-4 font-semibold">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold border" style="${pillarStyle[p]}">${p}</span>
+            </td>
+            ${cells}
+            <td class="py-3.5 px-4 text-right num-cell bg-stone-50 font-extrabold text-[#1f1f1f]">${formatCell(rSum, rSum)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const footCells = TEAM_ORDER.map(t => {
+        const cSum = colTotals[t];
+        let txt = '';
+        if (state.matrixMetric === 'amount') txt = `${fmt(cSum, 2)} tỷ`;
+        else if (state.matrixMetric === 'perPos') txt = `${fmt(pos > 0 ? (cSum * 1000) / pos : 0, 2)} tr`;
+        else txt = `${fmt(grandTotal > 0 ? (cSum / grandTotal) * 100 : 0, 1)}%`;
+        return `<td class="py-3 px-4 text-right num-cell">${txt}</td>`;
+      }).join('');
+
+      let grandTxt = state.matrixMetric === 'amount' ? `${fmt(grandTotal, 2)} tỷ` : state.matrixMetric === 'perPos' ? `${fmt(pos > 0 ? (grandTotal * 1000) / pos : 0, 2)} tr` : '100.0%';
+
+      document.getElementById('matrixTableFoot').innerHTML = `
+        <tr>
+          <td class="py-3 px-4">TỔNG THEO BỘ PHẬN</td>
+          ${footCells}
+          <td class="py-3 px-4 text-right num-cell text-[#ffb35c]">${grandTxt}</td>
+        </tr>
+      `;
+    }
+
+    function renderDetailTable() {
+      const q = state.filterSearch.trim().toLowerCase();
+      const grandFY = getTotalBudget('FY');
+      const pillarTotals = {};
+      PILLAR_ORDER.forEach(p => {
+        pillarTotals[p] = state.activities.filter(a => a.pillar === p).reduce((s, a) => s + a.h1 + a.h2, 0);
+      });
+
+      const filtered = state.activities.filter(a => {
+        if (state.filterPillar !== 'ALL' && a.pillar !== state.filterPillar) return false;
+        if (state.filterTeam !== 'ALL' && a.team !== state.filterTeam) return false;
+        if (q && !(a.desc.toLowerCase().includes(q) || a.team.toLowerCase().includes(q) || a.pillar.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const sumH1 = filtered.reduce((s, a) => s + a.h1, 0);
+      const sumH2 = filtered.reduce((s, a) => s + a.h2, 0);
+      const sumFY = sumH1 + sumH2;
+      const sumPct = grandFY > 0 ? (sumFY / grandFY) * 100 : 0;
+
+      document.getElementById('filteredSummaryBadge').innerHTML = `<span>Đang hiển thị ${filtered.length}/${state.activities.length} hạng mục · Tổng FY: ${fmt(sumFY, 2)} tỷ (${fmt(sumPct, 1)}%)</span>`;
+
+      const pillarStyle = {
+        PERFORMANCE: 'background:#1e54fc14;color:#1e54fc;border-color:#1e54fc40;',
+        BRANDING: 'background:#9624bf14;color:#9624bf;border-color:#9624bf40;',
+        TRADE: 'background:#0fcf681a;color:#087a3d;border-color:#0fcf6855;'
+      };
+
+      const tbody = document.getElementById('detailTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-[#606060] text-sm">Không tìm thấy hạng mục phù hợp với bộ lọc hiện tại.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(a => {
+          const fy = a.h1 + a.h2;
+          const pShare = pillarTotals[a.pillar] > 0 ? (fy / pillarTotals[a.pillar]) * 100 : 0;
+          const tShare = grandFY > 0 ? (fy / grandFY) * 100 : 0;
+          return `
+            <tr class="hover:bg-[#fffde9]/60 transition">
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border" style="${pillarStyle[a.pillar]}">${a.pillar}</span>
+              </td>
+              <td class="py-3 px-4 font-bold text-[#1f1f1f] whitespace-nowrap">${a.team}</td>
+              <td class="py-3 px-4 text-[#606060] text-xs sm:text-sm">${a.desc}</td>
+              <td class="py-3 px-4 text-right num-cell text-[#606060]">${fmt(pShare, 1)}%</td>
+              <td class="py-3 px-4 text-right num-cell font-semibold text-[#1f1f1f]">${fmt(tShare, 1)}%</td>
+              <td class="py-2.5 px-4 text-right">
+                <input type="number" step="0.05" min="0" value="${fmt(a.h1, 2)}" data-act-id="${a.id}" data-field="h1" aria-label="H1 ${a.team}" class="inline-num-input act-edit-input text-xs sm:text-sm" />
+              </td>
+              <td class="py-2.5 px-4 text-right">
+                <input type="number" step="0.05" min="0" value="${fmt(a.h2, 2)}" data-act-id="${a.id}" data-field="h2" aria-label="H2 ${a.team}" class="inline-num-input act-edit-input text-xs sm:text-sm" />
+              </td>
+              <td class="py-3 px-4 text-right num-cell font-extrabold text-[#1f1f1f]">${fmt(fy, 2)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('detailTableFoot').innerHTML = `
+        <tr>
+          <td colspan="4" class="py-3 px-4">TỔNG CÁC HẠNG MỤC ĐANG HIỂN THỊ</td>
+          <td class="py-3 px-4 text-right num-cell">${fmt(sumPct, 1)}%</td>
+          <td class="py-3 px-4 text-right num-cell">${fmt(sumH1, 2)}</td>
+          <td class="py-3 px-4 text-right num-cell">${fmt(sumH2, 2)}</td>
+          <td class="py-3 px-4 text-right num-cell text-[#1e54fc]">${fmt(sumFY, 2)}</td>
+        </tr>
+      `;
+    }
+
+    // ==================== RENDER TAB 3: SIMULATOR ====================
+    function renderSimulator() {
+      const rev = Math.max(0, state.sim.rev);
+      const ratio = Math.max(0, state.sim.ratio);
+      const h1Pct = Math.min(95, Math.max(5, state.sim.h1Pct));
+      const h1Frac = h1Pct / 100;
+      const h2Frac = 1 - h1Frac;
+
+      let pfmPct = Math.min(90, Math.max(5, state.sim.pfmPct));
+      let brdPct = Math.min(90, Math.max(5, state.sim.brdPct));
+      if (pfmPct + brdPct > 95) {
+        brdPct = 95 - pfmPct;
+        state.sim.brdPct = brdPct;
+      }
+      const trdPct = 100 - pfmPct - brdPct;
+
+      // Sync inputs without hijacking focus
+      const syncVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (document.activeElement !== el) el.value = val;
+      };
+      syncVal('simRev', Math.min(250, Math.max(80, rev)));
+      syncVal('simRevNum', fmt(rev, 1));
+      syncVal('simRatio', Math.min(20, Math.max(5, ratio)));
+      syncVal('simRatioNum', fmt(ratio, 1));
+      syncVal('simH1', Math.min(60, Math.max(25, h1Pct)));
+      syncVal('simH1Num', fmt(h1Pct, 1));
+      syncVal('simPfmPct', Math.min(75, Math.max(20, pfmPct)));
+      syncVal('simPfmNum', Math.round(pfmPct));
+      syncVal('simBrdPct', Math.min(60, Math.max(10, brdPct)));
+      syncVal('simBrdNum', Math.round(brdPct));
+
+      document.getElementById('simH2Remain').textContent = `H2: ${fmt(100 - h1Pct, 1)}%`;
+      document.getElementById('simTrdPctLabel').textContent = `${Math.round(trdPct)}%`;
+
+      const totalBud = rev * (ratio / 100);
+      const h1Bud = totalBud * h1Frac;
+      const h2Bud = totalBud * h2Frac;
+
+      const baseFY = 14.69;
+      const deltaTotal = totalBud - baseFY;
+      const deltaPct = (deltaTotal / baseFY) * 100;
+      const deltaColor = deltaTotal > 0.005 ? 'text-[#087a3d]' : deltaTotal < -0.005 ? 'text-[#ff3f30]' : 'text-[#606060]';
+      const sign = deltaTotal > 0.005 ? '+' : '';
+
+      document.getElementById('simTotalBudget').textContent = `${fmt(totalBud, 2)} tỷ`;
+      document.getElementById('simTotalDelta').innerHTML = `<span class="${deltaColor} font-bold">Chênh lệch: ${sign}${fmt(deltaTotal, 2)} tỷ (${sign}${fmt(deltaPct, 1)}%)</span>`;
+      document.getElementById('simH1Budget').textContent = `${fmt(h1Bud, 2)} tỷ`;
+      document.getElementById('simH1Delta').textContent = `Gốc: 5.89 tỷ (${h1Bud - 5.89 >= 0 ? '+' : ''}${fmt(h1Bud - 5.89, 2)} tỷ)`;
+      document.getElementById('simH2Budget').textContent = `${fmt(h2Bud, 2)} tỷ`;
+      document.getElementById('simH2Delta').textContent = `Gốc: 8.80 tỷ (${h2Bud - 8.80 >= 0 ? '+' : ''}${fmt(h2Bud - 8.80, 2)} tỷ)`;
+
+      const pfmBud = totalBud * (pfmPct / 100);
+      const brdBud = totalBud * (brdPct / 100);
+      const trdBud = totalBud * (trdPct / 100);
+
+      const simTeams = [
+        { name: 'Digital', base: 5.88, sim: pfmBud * 0.60 + trdBud * 1.00 },
+        { name: 'IMC', base: 2.94, sim: pfmBud * 0.40 },
+        { name: 'PR', base: 2.94, sim: brdBud * 0.50 },
+        { name: 'Event', base: 1.77, sim: brdBud * 0.30 },
+        { name: 'Brand', base: 1.17, sim: brdBud * 0.20 }
+      ];
+
+      document.getElementById('simTableBody').innerHTML = simTeams.map(t => {
+        const d = t.sim - t.base;
+        const dClass = d > 0.005 ? 'text-[#087a3d] font-bold' : d < -0.005 ? 'text-[#ff3f30] font-bold' : 'text-[#606060]';
+        const dSign = d > 0.005 ? '+' : '';
+        return `
+          <tr class="hover:bg-[#fffde9]/60">
+            <td class="py-2.5 px-4 font-bold text-[#1f1f1f]">${t.name}</td>
+            <td class="py-2.5 px-4 text-right num-cell text-[#606060]">${fmt(t.base, 2)}</td>
+            <td class="py-2.5 px-4 text-right num-cell font-extrabold text-[#1e54fc]">${fmt(t.sim, 2)}</td>
+            <td class="py-2.5 px-4 text-right num-cell text-[#1f1f1f]">${fmt(t.sim * h1Frac, 2)}</td>
+            <td class="py-2.5 px-4 text-right num-cell text-[#1f1f1f]">${fmt(t.sim * h2Frac, 2)}</td>
+            <td class="py-2.5 px-4 text-right num-cell ${dClass}">${dSign}${fmt(d, 2)} tỷ</td>
+          </tr>
+        `;
+      }).join('');
+
+      const simCtx = document.getElementById('simChart').getContext('2d');
+      if (charts.sim) charts.sim.destroy();
+      charts.sim = new Chart(simCtx, {
+        type: 'bar',
+        data: {
+          labels: simTeams.map(t => t.name),
+          datasets: [
+            { label: 'Kế hoạch Gốc (14.69 tỷ)', data: simTeams.map(t => t.base), backgroundColor: '#d4d4d4', borderRadius: 5 },
+            { label: `Kịch bản Giả lập (${fmt(totalBud, 2)} tỷ)`, data: simTeams.map(t => Number(t.sim.toFixed(2))), backgroundColor: VK.blue, borderRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmt(ctx.parsed.y, 2)} tỷ` } }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, title: { display: true, text: 'Tỷ VNĐ', font: { size: 11 } }, grid: { color: '#f3f1e5' } }
+          }
+        }
+      });
+    }
+
+    function applySimulatorToMain() {
+      const rev = Math.max(0, state.sim.rev);
+      const ratio = Math.max(0, state.sim.ratio);
+      const h1Frac = Math.min(95, Math.max(5, state.sim.h1Pct)) / 100;
+      const h2Frac = 1 - h1Frac;
+
+      const totalBud = rev * (ratio / 100);
+      const pfmBud = totalBud * (state.sim.pfmPct / 100);
+      const brdBud = totalBud * (state.sim.brdPct / 100);
+      const trdBud = totalBud * ((100 - state.sim.pfmPct - state.sim.brdPct) / 100);
+
+      state.metrics.rev2027Proj = rev;
+      state.metrics.revH1 = rev * h1Frac;
+      state.metrics.revH2 = rev * h2Frac;
+
+      // Update activities according to internal pillar split
+      const actRatios = {
+        act_1: pfmBud * 0.60,
+        act_2: pfmBud * 0.40,
+        act_4: brdBud * 0.20,
+        act_5: brdBud * 0.30,
+        act_6: brdBud * 0.50,
+        act_7: trdBud * 1.00
+      };
+      state.activities.forEach(a => {
+        const fy = actRatios[a.id];
+        a.h1 = fy * h1Frac;
+        a.h2 = fy * h2Frac;
+      });
+      PILLAR_ORDER.forEach(syncProgramsFromActivities);
+
+      markEdited();
+      switchTab('overview');
+      showToast(`Đã áp dụng kịch bản (${fmt(totalBud, 2)} tỷ) vào bảng chính`);
+    }
+
+    // ==================== EXPORT CSV ====================
+    function exportToCsv() {
+      const grandFY = getTotalBudget('FY');
+      const headers = ['Mục tiêu', 'Bộ phận', 'Hạng mục triển khai', '% Tổng ngân sách', 'H1-2027 (tỷ)', 'H2-2027 (tỷ)', 'FY-2027 (tỷ)'];
+      const rows = state.activities.map(a => {
+        const fy = a.h1 + a.h2;
+        const pct = grandFY > 0 ? (fy / grandFY) * 100 : 0;
+        return [
+          a.pillar,
+          a.team,
+          `"${a.desc.replace(/"/g, '""')}"`,
+          `${fmt(pct, 1)}%`,
+          fmt(a.h1, 2),
+          fmt(a.h2, 2),
+          fmt(fy, 2)
+        ];
+      });
+      rows.push([
+        'TỔNG CỘNG',
+        'Tất cả',
+        `"Tổng ngân sách Marketing Vikkafé 2027 (Doanh thu dự phóng ${fmt(state.metrics.rev2027Proj, 2)} tỷ)"`,
+        '100.0%',
+        fmt(getTotalBudget('H1'), 2),
+        fmt(getTotalBudget('H2'), 2),
+        fmt(grandFY, 2)
+      ]);
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vikkafe_ke_hoach_ngan_sach_marketing_2027.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file vikkafe_ke_hoach_ngan_sach_marketing_2027.csv');
+    }
+
+    // ==================== GLOBAL RENDER & EVENTS ====================
+    function renderAll() {
+      renderKPIs();
+      renderProgramTable();
+      renderTeamSummaryList();
+      if (state.activeTab === 'overview') {
+        renderOverviewCharts();
+      } else if (state.activeTab === 'breakdown') {
+        renderCrossTabMatrix();
+        renderDetailTable();
+      } else if (state.activeTab === 'simulator') {
+        renderSimulator();
+      }
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      ['overview', 'breakdown', 'simulator'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      renderAll();
+    }
+
+    function resetAllData() {
+      state.metrics = cloneData(DEFAULT_METRICS);
+      state.programs = cloneData(DEFAULT_PROGRAMS);
+      state.activities = cloneData(DEFAULT_ACTIVITIES);
+      state.sim = { rev: 146.9, ratio: 10.0, h1Pct: 40.1, pfmPct: 50, brdPct: 40 };
+      state.isEdited = false;
+      document.getElementById('editedBadge').classList.add('hidden');
+      renderAll();
+      showToast('Đã khôi phục toàn bộ số liệu gốc 2027');
+    }
+
+    function init() {
+      if (window.lucide) window.lucide.createIcons();
+
+      // Tab navigation
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Period buttons
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.period = btn.dataset.period;
+          document.querySelectorAll('.period-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderAll();
+        });
+      });
+
+      function scaleBudgetToTotal(newTotalFY) {
+        const curFY = getTotalBudget('FY');
+        if (curFY > 0) {
+          const factor = newTotalFY / curFY;
+          state.activities.forEach(a => {
+            a.h1 *= factor;
+            a.h2 *= factor;
+          });
+          state.programs.forEach(p => {
+            p.h1 *= factor;
+            p.h2 *= factor;
+          });
+        } else {
+          const defFY = 14.69;
+          const factor = newTotalFY / defFY;
+          state.activities = cloneData(DEFAULT_ACTIVITIES).map(a => ({ ...a, h1: a.h1 * factor, h2: a.h2 * factor }));
+          state.programs = cloneData(DEFAULT_PROGRAMS).map(p => ({ ...p, h1: p.h1 * factor, h2: p.h2 * factor }));
+        }
+      }
+
+      // KPI Inline Manual Inputs
+      document.getElementById('kpiRevInput').addEventListener('change', (e) => {
+        const v = Math.max(0, parseFloat(e.target.value) || 0);
+        const curRatio = parseFloat(document.getElementById('kpiBudgetRatioInput').value) || 10.0;
+        if (state.period === 'H1') {
+          state.metrics.revH1 = v;
+          state.metrics.rev2027Proj = state.metrics.revH1 + state.metrics.revH2;
+        } else if (state.period === 'H2') {
+          state.metrics.revH2 = v;
+          state.metrics.rev2027Proj = state.metrics.revH1 + state.metrics.revH2;
+        } else {
+          const oldTotal = state.metrics.rev2027Proj;
+          const h1Frac = oldTotal > 0 ? state.metrics.revH1 / oldTotal : 0.401;
+          state.metrics.rev2027Proj = v;
+          state.metrics.revH1 = v * h1Frac;
+          state.metrics.revH2 = v * (1 - h1Frac);
+        }
+        scaleBudgetToTotal(state.metrics.rev2027Proj * (curRatio / 100));
+        markEdited();
+        renderAll();
+      });
+
+      document.getElementById('kpiBudgetRatioInput').addEventListener('change', (e) => {
+        const newRatio = Math.min(100, Math.max(0, parseFloat(e.target.value) || 0));
+        const newTotalFY = state.metrics.rev2027Proj * (newRatio / 100);
+        scaleBudgetToTotal(newTotalFY);
+        markEdited();
+        renderAll();
+        showToast(`Đã điều chỉnh Ngân sách = ${fmt(newRatio, 1)}% Doanh thu (${fmt(newTotalFY, 2)} tỷ)`);
+      });
+
+      document.getElementById('kpiPosInput').addEventListener('change', (e) => {
+        const v = Math.max(1, parseInt(e.target.value, 10) || 1);
+        if (state.period === 'H1') state.metrics.posH1 = v;
+        else {
+          state.metrics.pos2027 = v;
+          state.metrics.posH2 = v;
+        }
+        markEdited();
+        renderAll();
+      });
+
+      document.getElementById('kpiInflyInput').addEventListener('change', (e) => {
+        state.metrics.infly2027 = Math.max(1, parseInt(e.target.value, 10) || 1);
+        markEdited();
+        renderAll();
+      });
+
+      // Rebalance 3 Pillars (Performance / Branding / Trade) when user edits Pillar % input
+      document.querySelectorAll('.pillar-pct-input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const targetPillar = e.target.dataset.pillar;
+          const newPct = Math.min(100, Math.max(0, parseFloat(e.target.value) || 0));
+          const totalH1 = getTotalBudget('H1');
+          const totalH2 = getTotalBudget('H2');
+          const totalFY = totalH1 + totalH2;
+          if (totalFY <= 0) return;
+
+          const curSums = {};
+          PILLAR_ORDER.forEach(p => {
+            curSums[p] = state.activities.filter(a => a.pillar === p).reduce((s, a) => s + a.h1 + a.h2, 0);
+          });
+
+          const otherPillars = PILLAR_ORDER.filter(p => p !== targetPillar);
+          const otherCurSum = otherPillars.reduce((s, p) => s + curSums[p], 0);
+          const remainPct = Math.max(0, 100 - newPct);
+
+          const newPillarPcts = {};
+          newPillarPcts[targetPillar] = newPct;
+          otherPillars.forEach(p => {
+            if (otherCurSum > 0) newPillarPcts[p] = (curSums[p] / otherCurSum) * remainPct;
+            else newPillarPcts[p] = remainPct / otherPillars.length;
+          });
+
+          PILLAR_ORDER.forEach(p => {
+            const targetH1 = totalH1 * (newPillarPcts[p] / 100);
+            const targetH2 = totalH2 * (newPillarPcts[p] / 100);
+            const acts = state.activities.filter(a => a.pillar === p);
+            const cH1 = acts.reduce((s, a) => s + a.h1, 0);
+            const cH2 = acts.reduce((s, a) => s + a.h2, 0);
+            acts.forEach((a, idx) => {
+              a.h1 = cH1 > 0 ? (a.h1 / cH1) * targetH1 : (idx === 0 ? targetH1 : 0);
+              a.h2 = cH2 > 0 ? (a.h2 / cH2) * targetH2 : (idx === 0 ? targetH2 : 0);
+            });
+            syncProgramsFromActivities(p);
+          });
+
+          markEdited();
+          renderAll();
+          showToast(`Đã cập nhật tỷ trọng ${targetPillar} thành ${fmt(newPct, 1)}%`);
+        });
+      });
+
+      // Delegated inline editing for Program Table (both % Ngân sách and H1/H2 amounts)
+      document.getElementById('programTableBody').addEventListener('change', (e) => {
+        if (e.target.classList.contains('prog-pct-input')) {
+          const id = e.target.dataset.progId;
+          const newPct = Math.min(100, Math.max(0, parseFloat(e.target.value) || 0));
+          const sumH1 = state.programs.reduce((s, p) => s + p.h1, 0);
+          const sumH2 = state.programs.reduce((s, p) => s + p.h2, 0);
+          const sumFY = sumH1 + sumH2;
+          if (sumFY <= 0) return;
+
+          const target = state.programs.find(p => p.id === id);
+          if (!target) return;
+          const others = state.programs.filter(p => p.id !== id);
+          const othersCurFY = others.reduce((s, p) => s + p.h1 + p.h2, 0);
+          const remainPct = Math.max(0, 100 - newPct);
+
+          const tCurFY = target.h1 + target.h2;
+          const tH1Frac = tCurFY > 0 ? target.h1 / tCurFY : (sumH1 / sumFY);
+          const tNewFY = sumFY * (newPct / 100);
+          target.h1 = tNewFY * tH1Frac;
+          target.h2 = tNewFY * (1 - tH1Frac);
+
+          others.forEach(p => {
+            const pCurFY = p.h1 + p.h2;
+            const pH1Frac = pCurFY > 0 ? p.h1 / pCurFY : (sumH1 / sumFY);
+            const pShare = othersCurFY > 0 ? (pCurFY / othersCurFY) : (1 / others.length);
+            const pNewFY = sumFY * (remainPct / 100) * pShare;
+            p.h1 = pNewFY * pH1Frac;
+            p.h2 = pNewFY * (1 - pH1Frac);
+          });
+
+          PILLAR_ORDER.forEach(syncActivitiesFromPrograms);
+          markEdited();
+          renderAll();
+          showToast(`Đã cập nhật tỷ trọng ${target.channel} (${target.pillar}) thành ${fmt(newPct, 1)}%`);
+          return;
+        }
+
+        if (!e.target.classList.contains('prog-edit-input')) return;
+        const id = e.target.dataset.progId;
+        const field = e.target.dataset.field;
+        const val = Math.max(0, parseFloat(e.target.value) || 0);
+        const prog = state.programs.find(p => p.id === id);
+        if (prog) {
+          prog[field] = val;
+          syncActivitiesFromPrograms(prog.pillarKey);
+          markEdited();
+          renderAll();
+        }
+      });
+
+      // Delegated inline editing for Detail Activity Table
+      document.getElementById('detailTableBody').addEventListener('change', (e) => {
+        if (!e.target.classList.contains('act-edit-input')) return;
+        const id = e.target.dataset.actId;
+        const field = e.target.dataset.field;
+        const val = Math.max(0, parseFloat(e.target.value) || 0);
+        const act = state.activities.find(a => a.id === id);
+        if (act) {
+          act[field] = val;
+          syncProgramsFromActivities(act.pillar);
+          markEdited();
+          renderAll();
+        }
+      });
+
+      // Matrix metric buttons
+      document.querySelectorAll('.matrix-metric-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.matrixMetric = btn.dataset.metric;
+          document.querySelectorAll('.matrix-metric-btn').forEach(b => {
+            const isAct = b === btn;
+            b.classList.toggle('active', isAct);
+            b.classList.toggle('bg-white', isAct);
+            b.classList.toggle('text-[#1f1f1f]', isAct);
+            b.classList.toggle('shadow-sm', isAct);
+            b.classList.toggle('text-[#606060]', !isAct);
+          });
+          renderCrossTabMatrix();
+        });
+      });
+
+      // Detail filters
+      document.getElementById('filterPillar').addEventListener('change', (e) => {
+        state.filterPillar = e.target.value;
+        renderDetailTable();
+      });
+      document.getElementById('filterTeam').addEventListener('change', (e) => {
+        state.filterTeam = e.target.value;
+        renderDetailTable();
+      });
+      document.getElementById('filterSearch').addEventListener('input', (e) => {
+        state.filterSearch = e.target.value;
+        renderDetailTable();
+      });
+
+      // Simulator sliders + manual inputs
+      const bindSimPair = (rangeId, numId, key, isInt = false) => {
+        const parse = (v) => isInt ? parseInt(v, 10) || 0 : parseFloat(v) || 0;
+        document.getElementById(rangeId).addEventListener('input', (e) => {
+          state.sim[key] = parse(e.target.value);
+          renderSimulator();
+        });
+        document.getElementById(numId).addEventListener('input', (e) => {
+          state.sim[key] = parse(e.target.value);
+          renderSimulator();
+        });
+      };
+      bindSimPair('simRev', 'simRevNum', 'rev');
+      bindSimPair('simRatio', 'simRatioNum', 'ratio');
+      bindSimPair('simH1', 'simH1Num', 'h1Pct');
+      bindSimPair('simPfmPct', 'simPfmNum', 'pfmPct', true);
+      bindSimPair('simBrdPct', 'simBrdNum', 'brdPct', true);
+
+      document.getElementById('btnResetSim').addEventListener('click', () => {
+        state.sim = { rev: 146.9, ratio: 10.0, h1Pct: 40.1, pfmPct: 50, brdPct: 40 };
+        renderSimulator();
+        showToast('Đã khôi phục thông số giả lập gốc');
+      });
+
+      document.getElementById('btnApplySim').addEventListener('click', applySimulatorToMain);
+      document.getElementById('btnResetAll').addEventListener('click', resetAllData);
+      document.getElementById('btnExportCsv').addEventListener('click', exportToCsv);
+
+      renderAll();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
